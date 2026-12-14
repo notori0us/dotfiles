@@ -186,6 +186,11 @@ bindkey "^V" prepend-vim
 # Set the default text editor.
 export EDITOR="vim"
 
+# No display (SSH, headless): keep xdg-open off lynx/w3m so tools print the URL.
+if [ "$(uname)" = "Linux" ] && [ -z "$DISPLAY$WAYLAND_DISPLAY" ]; then
+    export BROWSER="${BROWSER:-false}"
+fi
+
 
 # If in a terminal that can use 256 colors, ensure TERM reflects that fact.
 if [ "$TERM" = "xterm" ]
