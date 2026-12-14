@@ -61,9 +61,9 @@ esac
 # ------------------------------------------------------------------------------
 export EDITOR="vim"
 
-# No display (SSH, headless): keep xdg-open off lynx/w3m so tools print the URL.
+# No display (SSH, headless): print the URL; never fall through to lynx/elinks/w3m.
 if [ "$(uname)" = "Linux" ] && [ -z "$DISPLAY$WAYLAND_DISPLAY" ]; then
-    export BROWSER="${BROWSER:-false}"
+    export BROWSER="${BROWSER:-echo}"
 fi
 
 # ------------------------------------------------------------------------------
