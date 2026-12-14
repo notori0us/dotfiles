@@ -1,0 +1,17 @@
+# Claude Code Remote Control for ~/workspace. Linked everywhere, enabled per host:
+#   loginctl enable-linger "$USER"   # start at boot, not at first login
+#   systemctl --user enable --now claude-remote-control.service
+[Unit]
+Description=Claude Code Remote Control (~/workspace)
+
+[Service]
+WorkingDirectory=%h/workspace
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# mise exec: sessions get the directory's pinned toolchain
+ExecStart=%h/.local/bin/mise exec -- claude remote-control
+# also covers boot before the network is up
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target
